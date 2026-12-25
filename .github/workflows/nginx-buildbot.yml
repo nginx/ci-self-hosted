@@ -725,26 +725,10 @@ jobs:
               ./configure --disable-shared
               make -sj$(nproc)
             ;;
-            ossl34)
-              git clone --depth 1 -b openssl-3.4 https://github.com/openssl/openssl ssl
-              cd ssl
-              ./config no-shared no-threads
-              make -sj$(nproc)
-            ;;
-            ossl35)
-              git clone --depth 1 -b openssl-3.5 https://github.com/openssl/openssl ssl
-              cd ssl
-              ./config no-shared no-threads
-              make -sj$(nproc)
-            ;;
-            ossl36)
-              git clone --depth 1 -b openssl-3.6 https://github.com/openssl/openssl ssl
-              cd ssl
-              ./config no-shared no-threads
-              make -sj$(nproc)
-            ;;
-            ossl40)
-              git clone --depth 1 -b openssl-4.0 https://github.com/openssl/openssl ssl
+            ossl*)
+              ver=${{ matrix.ssl }}
+              ver=${ver#ossl}
+              git clone --depth 1 -b openssl-${ver:0:1}.${ver:1} https://github.com/openssl/openssl ssl
               cd ssl
               ./config no-shared no-threads
               make -sj$(nproc)
