@@ -931,7 +931,7 @@ jobs:
           "NGINX_CONFIGURE_CC_MINGW": "--with-cc=/${{ matrix.toolchain }}/bin/${{ matrix.env }}-w64-mingw32-gcc.exe",
           "NGINX_CONFIGURE_ADD_STATIC": "--with-stream --with-mail",
           "NGINX_CONFIGURE_ADD_DYNAMIC": "--with-stream=dynamic --with-mail=dynamic",
-          "NGINX_CONFIGURE_OPENSSL_OPT": "no-asm no-tests -D_WIN32_WINNT=0x0601"
+          "NGINX_CONFIGURE_OPENSSL_OPT": "no-asm no-tests no-makedepend -D_WIN32_WINNT=0x0601"
           }
           EOF
           )
